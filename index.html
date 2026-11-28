@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound Tools | أدوات الصوت بالذكاء الاصطناعي – Ai Smart Man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0720; --bg2:#170b30; --card:#1f1140; --card2:#28154f;
+  --purple:#7b2ff7; --purple2:#a259ff; --lime:#c6f432; --gold:#ffd23f;
+  --pink:#ff4fa3; --cyan:#3fe0ff; --txt:#f3eefe; --muted:#b9a9db; --line:rgba(162,89,255,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;overflow-x:hidden}
+.en{font-family:'Poppins',sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* background */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 600px at 85% -10%,rgba(123,47,247,.45),transparent 60%),
+             radial-gradient(700px 500px at -10% 40%,rgba(255,79,163,.18),transparent 60%),
+             radial-gradient(800px 600px at 60% 120%,rgba(63,224,255,.12),transparent 60%),var(--bg)}
+.bgfx:after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 80%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(15,7,32,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+nav .brand img{width:44px;height:38px;object-fit:cover;border-radius:10px}
+nav ul{list-style:none;display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav ul a{padding:6px 12px;border-radius:30px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.25s}
+nav ul a:hover{background:var(--card2);color:var(--lime)}
+@media(max-width:820px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:80px 0 60px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(198,244,50,.12);color:var(--lime);border:1px solid rgba(198,244,50,.35);padding:6px 16px;border-radius:40px;font-weight:700;font-size:.95rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.15;font-weight:900;margin:18px 0 10px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--lime),var(--cyan),var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.25rem;color:var(--muted);max-width:620px}
+@media(max-width:900px){.hero p.lead{margin:auto}}
+.author{display:flex;align-items:center;gap:14px;margin-top:28px;background:var(--card);border:1px solid var(--line);padding:12px 18px;border-radius:18px;width:max-content}
+@media(max-width:900px){.author{margin:28px auto 0}}
+.author .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:1.5rem;box-shadow:0 0 0 3px var(--lime)}
+.author small{color:var(--muted);display:block;line-height:1.3}
+.author b{font-size:1.1rem}
+.logoBox{position:relative;justify-self:center}
+.logoBox img{width:min(360px,80vw);border-radius:28px;box-shadow:0 30px 80px rgba(123,47,247,.55),0 0 0 2px rgba(198,244,50,.4);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.wave{position:absolute;bottom:-30px;inset-inline:0;display:flex;justify-content:center;gap:5px;height:60px;align-items:center}
+.wave i{width:6px;border-radius:6px;background:var(--lime);animation:eq 1.2s ease-in-out infinite}
+@keyframes eq{0%,100%{height:10px}50%{height:52px}}
+.stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+@media(max-width:900px){.stats{justify-content:center}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 18px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--gold);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:70px 0}
+.sh{text-align:center;margin-bottom:44px}
+.sh .tag{color:var(--lime);font-weight:800;letter-spacing:.5px}
+.sh h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.3}
+.sh p{color:var(--muted);max-width:720px;margin:8px auto 0;font-size:1.08rem}
+
+/* journey map */
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
+@media(max-width:980px){.journey{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.journey{grid-template-columns:repeat(2,1fr)}}
+.jstep{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px 14px;text-align:center;position:relative;transition:.3s}
+.jstep:hover{transform:translateY(-6px);border-color:var(--lime)}
+.jstep .ic{font-size:2.4rem}
+.jstep h4{font-size:1.05rem;margin:6px 0 2px}
+.jstep p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.jstep .n{position:absolute;top:-12px;inset-inline-start:14px;background:var(--lime);color:#1a0d33;font-weight:900;border-radius:20px;padding:0 10px;font-size:.8rem}
+
+/* recap */
+.recap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.recap{grid-template-columns:1fr 1fr}}
+.rc{background:var(--card);border-radius:18px;padding:20px;border-inline-start:4px solid var(--purple2)}
+.rc b{display:block;font-size:1.05rem;margin-bottom:4px}
+.rc span{color:var(--muted);font-size:.92rem}
+
+/* lessons */
+.lessons{display:flex;flex-direction:column;gap:22px}
+.lesson{display:grid;grid-template-columns:110px 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.3s}
+.lesson:hover{border-color:rgba(198,244,50,.55);box-shadow:0 18px 50px rgba(123,47,247,.25)}
+@media(max-width:640px){.lesson{grid-template-columns:1fr}}
+.lesson .side{background:linear-gradient(180deg,var(--purple),#4a1aa8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px}
+.lesson .side .ic{font-size:2.6rem}
+.lesson .body{padding:24px 28px}
+.lesson h3{font-size:1.45rem;font-weight:800;line-height:1.4}
+.lesson h3 .en{color:var(--lime);font-size:1rem;margin-inline-start:8px;font-weight:700}
+.lesson .sub{color:var(--muted);margin-bottom:12px}
+.lesson ul{list-style:none;display:grid;gap:8px}
+.lesson li{position:relative;padding-inline-start:28px}
+.lesson li:before{content:"✦";position:absolute;inset-inline-start:0;color:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tl{display:inline-flex;align-items:center;gap:6px;background:rgba(162,89,255,.16);border:1px solid var(--line);padding:4px 12px;border-radius:30px;font-size:.88rem;font-weight:700;transition:.2s}
+a.tl:hover{background:var(--lime);color:#1a0d33}
+.note{margin-top:14px;padding:12px 16px;border-radius:14px;font-size:.95rem;background:rgba(255,210,63,.1);border:1px dashed rgba(255,210,63,.5)}
+.note.warn{background:rgba(255,79,163,.1);border-color:rgba(255,79,163,.5)}
+.note.good{background:rgba(198,244,50,.08);border-color:rgba(198,244,50,.5)}
+.steps{counter-reset:s;display:grid;gap:8px;margin-top:12px}
+.steps div{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+.steps div:before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--lime);color:#1a0d33;font-weight:900;display:grid;place-items:center;font-size:.85rem;margin-top:3px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.compare{grid-template-columns:1fr}}
+.compare div{border-radius:14px;padding:12px 16px;font-size:.95rem}
+.compare .bad{background:rgba(255,79,163,.1);border:1px solid rgba(255,79,163,.4)}
+.compare .ok{background:rgba(198,244,50,.08);border:1px solid rgba(198,244,50,.45)}
+
+/* dialect table */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.95rem;overflow:hidden;border-radius:14px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--card2);color:var(--lime)}
+td:first-child{font-weight:700}
+
+/* toolbox */
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font-family:inherit;font-weight:700;font-size:.95rem;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 18px;border-radius:30px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--lime);color:#1a0d33;border-color:var(--lime)}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tool{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:.3s}
+.tool:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.tool .top{display:flex;align-items:center;gap:12px}
+.tool .ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:rgba(123,47,247,.35)}
+.tool h4{font-family:'Poppins',sans-serif;font-size:1.05rem;direction:ltr;text-align:right}
+.tool p{color:var(--muted);font-size:.92rem;flex:1}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bd{font-size:.75rem;font-weight:800;padding:2px 10px;border-radius:20px}
+.bd.free{background:rgba(198,244,50,.18);color:var(--lime)}
+.bd.paid{background:rgba(255,79,163,.18);color:var(--pink)}
+.bd.part{background:rgba(255,210,63,.15);color:var(--gold)}
+.bd.cat{background:rgba(63,224,255,.14);color:var(--cyan)}
+.tool .go{margin-top:4px;align-self:flex-start;font-weight:800;color:var(--lime);font-size:.9rem}
+.tool .go:hover{text-decoration:underline}
+.tool.hide{display:none}
+
+/* workflow svg */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:20px;overflow-x:auto}
+.flow svg{min-width:900px;width:100%;height:auto;display:block}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.tips{grid-template-columns:1fr}}
+.tip{background:var(--card);border-radius:22px;padding:22px;border-top:4px solid var(--gold)}
+.tip .ic{font-size:2rem}
+.tip h4{font-size:1.15rem;margin:4px 0}
+.tip p{color:var(--muted);font-size:.95rem}
+
+/* task */
+.task{background:linear-gradient(135deg,#4a1aa8,var(--purple) 50%,#c03fd8);border-radius:32px;padding:44px 34px;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(123,47,247,.45)}
+.task:before{content:"🎧";position:absolute;font-size:16rem;opacity:.08;inset-inline-end:-30px;top:-60px;transform:rotate(-15deg)}
+.task h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900}
+.task .lead{color:#efe3ff;margin-bottom:24px}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+@media(max-width:800px){.tasks{grid-template-columns:1fr}}
+.tk{background:rgba(15,7,32,.55);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px}
+.tk .num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--lime);color:#1a0d33;font-weight:900;font-size:1.4rem;margin-bottom:10px}
+.tk h3{font-size:1.3rem;line-height:1.5}
+.tk p{color:#e4d6ff;font-size:.95rem;margin-top:6px}
+.tk ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+.tk li{font-size:.93rem;padding-inline-start:22px;position:relative}
+.tk li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--lime);font-weight:900}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-weight:700;user-select:none}
+.check input{width:22px;height:22px;accent-color:var(--lime)}
+
+footer{padding:40px 0 50px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+footer img{width:70px;border-radius:14px;margin-bottom:10px}
+footer b{color:var(--txt)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+#top{position:fixed;bottom:22px;inset-inline-start:22px;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#1a0d33;font-size:1.4rem;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transition:.3s;z-index:40}
+#top.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#home" class="brand"><img src="data:image/webp;base64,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" alt="Ai Smart Man"><span class="en">Ai Smart Man</span></a>
+    <ul>
+      <li><a href="#map">خريطة المحاضرة</a></li>
+      <li><a href="#lessons">الشرح</a></li>
+      <li><a href="#toolbox">صندوق الأدوات</a></li>
+      <li><a href="#flow">خط الإنتاج</a></li>
+      <li><a href="#task">التاسك</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="home" class="wrap hero">
+  <div>
+    <span class="chip">🎙️ كورس Ai Smart Man</span>
+    <h1><span class="grad en">Sound Tools</span><br>أدوات الصوت بالذكاء الاصطناعي</h1>
+    <p class="lead">المحتوى اللي هتقدّمه.. هتقوله إزاي؟ بصوتك ولا بصوت الذكاء الاصطناعي؟ في المحاضرة دي هنعرف كل حاجة ليها علاقة بالصوت: من كتابة المحتوى، لتحويله صوت بأي لهجة، لتنقية صوتك، والمؤثرات والموسيقى، واستنساخ الأصوات، لحد ما نحوّل أي محاضرة لكلام مكتوب.</p>
+    <div class="stats">
+      <div class="stat"><b>14</b><span>جزء</span></div>
+      <div class="stat"><b>15+</b><span>أداة</span></div>
+      <div class="stat"><b>6</b><span>مراحل</span></div>
+      <div class="stat"><b>2</b><span>تاسك</span></div>
+    </div>
+    <div class="author">
+      <div class="av">🎓</div>
+      <div><small>إعداد وتقديم</small><b>د. أيمن القاضي</b><small class="en">Dr. Ayman Elkady – Ai Smart Academy</small></div>
+    </div>
+  </div>
+  <div class="logoBox">
+    <img src="data:image/webp;base64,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" alt="شعار Ai Smart Man">
+    <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:0s"></i></div>
+  </div>
+</header>
+
+<!-- recap -->
+<section class="wrap reveal">
+  <div class="sh"><span class="tag">🧠 مايند ماب</span><h2>إحنا فين في الكورس؟</h2><p>الهدف من الكورس إنك تبقى <b>براند</b> في مجالك.. وكل محاضرة دور جديد في عمارة البراندينج.</p></div>
+  <div class="recap">
+    <div class="rc"><b>🧱 أساسيات الذكاء الاصطناعي</b><span>الأساس اللي بنبني عليه كل حاجة</span></div>
+    <div class="rc"><b>🏷️ البراند</b><span>إزاي تبقى براند في مجالك، وتختار مشروعك</span></div>
+    <div class="rc"><b>🧑‍💼 البرسونال براندينج</b><span>تظهر بشكل احترافي بصورك.. أو بشخصية تانية</span></div>
+    <div class="rc" style="border-color:var(--lime)"><b>🎙️ النهارده: الصوت</b><span>الشخصية اللي بنيتها.. هتقول إيه؟ وبصوت مين؟</span></div>
+  </div>
+</section>
+
+<!-- journey -->
+<section id="map" class="wrap reveal">
+  <div class="sh"><span class="tag">🗺️ خريطة المحاضرة</span><h2>رحلة الصوت في 6 مراحل</h2><p>من الفكرة.. للصوت.. للمحتوى المكتوب تاني</p></div>
+  <div class="journey">
+    <div class="jstep"><span class="n">1</span><div class="ic">✍️</div><h4>اكتب المحتوى</h4><p>بالذكاء الاصطناعي + خبرتك + الترندات</p></div>
+    <div class="jstep"><span class="n">2</span><div class="ic">🗣️</div><h4>حوّله لصوت</h4><p>بأي لهجة: مصري، خليجي، سوداني، صعيدي، طفل</p></div>
+    <div class="jstep"><span class="n">3</span><div class="ic">🎧</div><h4>نقّي صوتك</h4><p>صوت استوديو من غير مايك احترافي</p></div>
+    <div class="jstep"><span class="n">4</span><div class="ic">✂️</div><h4>قطّع وحمّل</h4><p>قص الصوت والفيديو، وحمّل من يوتيوب</p></div>
+    <div class="jstep"><span class="n">5</span><div class="ic">🔊</div><h4>مؤثرات وموسيقى</h4><p>مجانية ومن غير حقوق ملكية</p></div>
+    <div class="jstep"><span class="n">6</span><div class="ic">🧬</div><h4>استنساخ وتفريغ</h4><p>استنسخ صوت، وحوّل أي صوت لكلام مكتوب</p></div>
+  </div>
+</section>
+
+<!-- lessons -->
+<section id="lessons" class="wrap">
+  <div class="sh reveal"><span class="tag">📚 الشرح بالتفصيل</span><h2>محتوى المحاضرة</h2><p>كل موضوع.. وأدواته.. وأهم النصايح</p></div>
+  <div class="lessons">
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">✍️</div></div>
+      <div class="body">
+        <h3>كتابة المحتوى <span class="en">Content Creation</span></h3>
+        <p class="sub">قبل ما تحوّل الكلام لصوت.. لازم تعرف تكتبه صح</p>
+        <div class="compare">
+          <div class="bad">❌ <b>استخدام عشوائي:</b> "اكتب لي محتوى عن مرض السكر" وخلاص.</div>
+          <div class="ok">✅ <b>استخدام ذكي:</b> برومت فيه دور وهدف وتفاصيل، زي: "تخيّل نفسك أخصائي تغذية محترف وكاتب محتوى خبير.. عايز 10 سكريبتات ريلز".</div>
+        </div>
+        <ul style="margin-top:14px">
+          <li>اجمع بين <b>دراستك وخبرتك</b> (طب، صيدلة، هندسة، لغات..) ومهارات الذكاء الاصطناعي.. هتطلع محتوى جبار.</li>
+          <li><b>ادرس منافسينك</b> وتابع <b>الترندات</b> عشان محتواك يتفيرل بسرعة.</li>
+          <li>اركب الترند.. بس <b>متسرقش</b>: خد الفكرة وقدّمها بطريقتك وبخلفيتك.</li>
+        </ul>
+        <div class="tools"><a class="tl" href="https://gemini.google.com" target="_blank">✨ <span class="en">Gemini</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🎙️</div></div>
+      <div class="body">
+        <h3>من نص لصوت <span class="en">Google AI Studio</span></h3>
+        <p class="sub">أداة مجانية عبقرية بتطلّع صوت واقعي جداً</p>
+        <div class="steps">
+          <div>اطلب من <span class="en">Gemini</span> الجُمل <b>بالعامية المصرية</b> (أو اللهجة اللي عايزها).. لأن السكريبت لما يكون مكتوب باللهجة بيسهّل على الأداة تنطقه صح.</div>
+          <div>ادخل <span class="en">aistudio.google.com</span> بحساب جيميل، واتأكد إنك واقف على <span class="en">Playground</span>.</div>
+          <div>من النماذج اختار تبويب <span class="en">Audio</span> ثم نموذج <span class="en">Gemini Flash TTS</span>.</div>
+          <div>حط النص، واختار المتكلم والصوت، واكتب في التعليمات <b>الستايل</b> (عصبي، هادي، فرحان..) ثم <span class="en">Run</span>.</div>
+          <div>ينفع تعمل حوار بين <b>شخصين</b> بصوتين مختلفين.</div>
+        </div>
+        <div class="note good">💡 فيه أدوات كتير زي <span class="en">ElevenLabs</span> ولهجاتي.. لكن <span class="en">Google AI Studio</span> اخترناه لأنه مجاني وبسيط وجودته عالية.</div>
+        <div class="tools"><a class="tl" href="https://aistudio.google.com" target="_blank">🎙️ <span class="en">Google AI Studio</span></a><a class="tl" href="https://gemini.google.com" target="_blank">✨ <span class="en">Gemini</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🌍</div></div>
+      <div class="body">
+        <h3>لهجات بالوكيل الذكي <span class="en">Instinct – AI Agent</span></h3>
+        <p class="sub">تدّي الوكيل أوردر.. يروح يعمل الصوت ويرجعلك بيه</p>
+        <ul>
+          <li>خد الجُمل من <span class="en">Gemini</span> واطلب تحويلها للهجة المطلوبة بحيث تناسب النبرة.</li>
+          <li>قول للوكيل مثلاً: "عايزك تعمل لي راجل بيتكلم خليجي وبشكل عصبي".</li>
+        </ul>
+        <table>
+          <tr><th>اللهجة</th><th><span class="en">Google AI Studio</span></th><th><span class="en">Instinct</span></th></tr>
+          <tr><td>🇪🇬 مصري</td><td>✅ ممتاز</td><td>✅ ممتاز</td></tr>
+          <tr><td>🇸🇦 خليجي</td><td>—</td><td>✅ شاطر جداً</td></tr>
+          <tr><td>🇸🇩 سوداني</td><td>—</td><td>✅ حلو قوي</td></tr>
+          <tr><td>🌾 صعيدي</td><td>✅ الأفضل</td><td>⚠️ ما ظبطش</td></tr>
+          <tr><td>👧 صوت طفل</td><td>✅ معقول جداً</td><td>⚠️ ما ظبطش</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🌾</div></div>
+      <div class="body">
+        <h3>اللهجة الصعيدي وصوت الأطفال <span class="en">Dialects &amp; Kids Voice</span></h3>
+        <p class="sub">الحل في <span class="en">Google AI Studio</span> برضه</p>
+        <ul>
+          <li><b>الصعيدي:</b> جرّب في الأصوات لحد ما تلاقي الأنسب، واكتب في الستايل: "اتكلم باللهجة الصعيدي".. وظبط الكلام نفسه بحيث يناسب اللهجة.</li>
+          <li>أول مرة ممكن متجيش.. <b>جرّب وأعِد</b> لحد ما توصل.</li>
+          <li><b>صوت طفل:</b> من الأصوات التجارية اختار صوت بنت، واكتب في التعليمات: "اتكلم بنبرة طفولية".</li>
+        </ul>
+        <div class="note">💎 عايز صوت طفل <b>احترافي قوي</b> وشغل كبير؟ موقع <b>لهجاتي</b> فيه مكتبة أصوات حلوة جداً.. بس <b>مدفوع</b>.</div>
+        <div class="tools"><a class="tl" href="https://aistudio.google.com" target="_blank">🎙️ <span class="en">Google AI Studio</span></a><span class="tl">🗣️ لهجاتي (مدفوع)</span></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🎧</div></div>
+      <div class="body">
+        <h3>تنقية الصوت <span class="en">Auphonic</span></h3>
+        <p class="sub">عايز تسجّل بصوتك ومشاعرك.. ومعندكش مايك احترافي؟</p>
+        <ul>
+          <li>صوتك إنت فيه <b>مشاعر</b>: تعلّي، توطّي، تزعق، تهدى.. ودي حاجة الإنسان بيتحكم فيها أحسن من الذكاء الاصطناعي.</li>
+          <li><span class="en">Auphonic</span> بيحوّل <b>أي تسجيل</b> (حتى ريكورد واتساب) لصوت كأنه متسجّل في استوديو.</li>
+        </ul>
+        <div class="steps">
+          <div>ادخل <span class="en">auphonic.com</span> بحساب جوجل.. وعندك <b>ساعتين مجاناً كل شهر</b>.</div>
+          <div>ارفع ملف صوت أو فيديو.. أو سجّل مباشرةً من <span class="en">Record</span>.</div>
+          <div>اختار نوع التنقية، ولو فيه موسيقى في الخلفية تقدر تشيلها.. ثم ابدأ المعالجة.</div>
+        </div>
+        <div class="note warn">⚠️ النسخة المجانية بتحط في الآخر <span class="en">Jingle</span> (زي علامة مائية).. وهنشيله بموقع التقطيع في الخطوة الجاية.</div>
+        <div class="tools"><a class="tl" href="https://auphonic.com" target="_blank">🎧 <span class="en">Auphonic</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">✂️</div></div>
+      <div class="body">
+        <h3>تقطيع الصوت والفيديو <span class="en">Audio Cut &amp; Video Trim</span></h3>
+        <p class="sub">مونتاج خفيف وسريع.. من المتصفح</p>
+        <div class="steps">
+          <div>اكتب على جوجل <span class="en">123 Audio Cut</span> أو ادخل <span class="en">mp3cut.net</span> ← <span class="en">Trim Audio</span>.</div>
+          <div>ارفع الملف.. الخط المستقيم في الموجة = <b>فراغ</b>.</div>
+          <div>اسحب الأطراف وحدّد الجزء اللي يفضل (وشيل العلامة المائية والفراغات) ← <span class="en">Save</span> بصيغة <span class="en">MP3</span>.</div>
+          <div>نفس الفكرة للفيديو: <span class="en">online-video-cutter.com</span> ← <span class="en">Trim Video</span>.. خد أي جزء من فيديو مدته ساعة.</div>
+        </div>
+        <div class="note good">💡 ملف صوت كبير؟ قسّمه لأجزاء بنفس الموقع.</div>
+        <div class="tools"><a class="tl" href="https://mp3cut.net" target="_blank">✂️ <span class="en">mp3cut.net</span></a><a class="tl" href="https://online-video-cutter.com" target="_blank">🎞️ <span class="en">Video Cutter</span></a><a class="tl" href="https://123apps.com" target="_blank">🧰 <span class="en">123 Apps</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🔊</div></div>
+      <div class="body">
+        <h3>المؤثرات الصوتية <span class="en">Pixabay SFX</span></h3>
+        <p class="sub">السر اللي بيخلّي المستمع يعيش معاك اللحظة</p>
+        <ul>
+          <li>صوت رياح.. باب بيتقفل.. حصان بيجري.. خطوات على الأرض = <b>واقعية</b> في الفيديو.</li>
+          <li><span class="en">SFX</span> = <span class="en">Sound Effects</span>.</li>
+          <li><span class="en">Pixabay</span>: صور + موسيقى + مؤثرات <b>مجانية ومن غير حقوق ملكية</b>.. فمش هتخسر أرباحك ولا تتعرّض لحظر.</li>
+          <li>ادخل <span class="en">Sound Effects</span>، واكتب اللي عايزه بالإنجليزي (<span class="en">Laugh – Horse – Wind – Steps</span>)، واسمع ونزّل.</li>
+        </ul>
+        <div class="note">🎬 نصيحة: لما تعمل فيديو بالذكاء الاصطناعي.. <b>اكتم صوته</b> وحط مؤثراتك إنت عشان يطلع احترافي.</div>
+        <div class="tools"><a class="tl" href="https://pixabay.com/sound-effects/" target="_blank">🔊 <span class="en">Pixabay</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">⬇️</div></div>
+      <div class="body">
+        <h3>تحميل الصوت من يوتيوب <span class="en">SaveFrom</span></h3>
+        <p class="sub">أول خطوة قبل استنساخ أي صوت: تجهيز الصوت نفسه</p>
+        <ul>
+          <li>مثال من الشرح: فيديو دعائي بصوت <b>السادات</b> المستنسخ.. بدأ بتحميل صوته الأصلي.</li>
+          <li><b>الحيلة السريعة:</b> في لينك يوتيوب اكتب <span class="en">ss</span> قبل كلمة <span class="en">youtube</span>.. هيحوّلك على طول لموقع التحميل.</li>
+          <li>بيحمّل من يوتيوب، فيسبوك، إنستجرام، وتيك توك.. ولو ظهرلك إعلان اقفله وكمّل.</li>
+        </ul>
+        <div class="steps">
+          <div>حمّل الفيديو <span class="en">MP4</span></div>
+          <div>قطّع الجزء المطلوب</div>
+          <div>حوّله ملف صوتي <span class="en">MP3</span></div>
+          <div>استنسخ الصوت</div>
+        </div>
+        <div class="tools"><a class="tl" href="https://savefrom.net" target="_blank">⬇️ <span class="en">SaveFrom.net</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🧬</div></div>
+      <div class="body">
+        <h3>استنساخ الأصوات <span class="en">Voice Cloning</span></h3>
+        <p class="sub">مفيد جداً في الماركتنج.. بس محتاج ذكاء</p>
+        <div class="note warn">⚖️ <b>حقوق الملكية:</b> لو استخدمت صوت شخص مشهور من غير علمه ممكن يشتكيك. استخدمه بشكل <b>فكاهي وكرييتف</b> وواضح إنه مش حقيقي.</div>
+        <ul style="margin-top:14px">
+          <li><span class="en">Fish Audio</span>: مكتبة <b>أصوات جاهزة</b> رائعة (من "استكشاف") زي أصوات المعلّقين الرياضيين ← استخدام ← اكتب الكلام ← توليد.</li>
+          <li><span class="en">MiniMax Audio</span>: <b>الترشيح للاستنساخ</b> لأن جودته أعلى.</li>
+        </ul>
+        <div class="steps">
+          <div>ادخل <span class="en">minimax.io/audio</span> ← <span class="en">Voice Clone</span>.</div>
+          <div>ارفع ملف صوتي <b>نقي</b> (أقل من 20 ميجا) أو سجّل مباشرةً.</div>
+          <div>اكتب جملة تجربة، واختار <b>اللغة</b> صح ← <span class="en">I confirm</span> ← <span class="en">Clone</span>.</div>
+          <div>استخدمه من <span class="en">Text to Speech</span> ← <span class="en">Settings</span> ← اختار صوتك من <span class="en">My Voices</span>.</div>
+        </div>
+        <div class="note good">🎁 الخطة المجانية فيها 3 أصوات.. ولو كلمة طلعت غلط: شكّلها أو غيّرها.</div>
+        <div class="note">💡 صوتك <b>إنت</b>؟ الأفضل تسجّله وتنقّيه بـ<span class="en">Auphonic</span>.. وعايز تستنسخ صوتك <b>بشكل احترافي</b>؟ أداة <span class="en">ElevenLabs</span> بتعملها.. بس <b>مدفوعة</b>.</div>
+        <div class="tools"><a class="tl" href="https://www.minimax.io/audio" target="_blank">🎛️ <span class="en">MiniMax Audio</span></a><a class="tl" href="https://fish.audio" target="_blank">🐟 <span class="en">Fish Audio</span></a><a class="tl" href="https://elevenlabs.io" target="_blank">💎 <span class="en">ElevenLabs</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">🎼</div></div>
+      <div class="body">
+        <h3>الموسيقى بالذكاء الاصطناعي <span class="en">Gemini Music</span></h3>
+        <p class="sub">موسيقى وكورال.. ومن غير حقوق ملكية</p>
+        <ul>
+          <li>في <span class="en">Gemini</span>: علامة <b>+</b> ← إنشاء موسيقى.. وتقدر تختار من غير غناء، والمدة، والنوع (كلاسيك، سينمائي..).</li>
+          <li>البديل الجميل للموسيقى: <b>كورال بشري</b> (أصوات بشرية بدون آلات).. زي أنشودة جدول الضرب.</li>
+          <li>نزّل النتيجة <b>صوت أو فيديو</b>.</li>
+        </ul>
+        <div class="compare">
+          <div class="bad">❌ مشهد بموسيقى عالية والتاني بموسيقى هادية = المشاهد يحس بتقطيع.</div>
+          <div class="ok">✅ اعمل المشاهد كلها <b>من غير موسيقى</b>.. وحط موسيقى واحدة في المونتاج تبقى <b>رابطة</b> بينهم.</div>
+        </div>
+        <div class="tools"><a class="tl" href="https://gemini.google.com" target="_blank">🎼 <span class="en">Gemini</span></a></div>
+      </div>
+    </article>
+
+    <article class="lesson reveal">
+      <div class="side"><div class="ic">📝</div></div>
+      <div class="body">
+        <h3>من الصوت للنص <span class="en">From Audio to Text</span></h3>
+        <p class="sub">حوّل أي محاضرة أو فيديو لكلام مكتوب.. ومذكرة تذاكر منها</p>
+        <ul>
+          <li><b><span class="en">Sonix.ai</span>:</b> نص ساعة مجاناً لكل حساب، ترفع ملف لحد 4 جيجا، تختار العربي، والكلام بيشتغل مع الصوت.. ونزّله أو انسخه.</li>
+          <li><b>إضافة كروم <span class="en">YouTube Summary with ChatGPT &amp; Claude</span>:</b> تطلّعلك كل كلمة في فيديو اليوتيوب، أو تلخّصه.. بشرط الفيديو <b>مايكونش محمي</b>.</li>
+          <li><b>فيديو محمي؟</b> الحل <span class="en">Gemini</span> أو <span class="en">Google AI Studio</span>: ادّيله اللينك وقوله "اشرح لي محتوى الفيديو ده بالتفصيل".. وبيشرحه بالتوقيت كمان.</li>
+        </ul>
+        <div class="note warn">⚠️ أهم حاجة: اختار <b>الموديل الصح</b> اللي بيفهم الفيديو.</div>
+        <div class="note good">🔗 <b>التكامل بين الأدوات:</b> فيديو يوتيوب ← <span class="en">Gemini</span> يشرحه ← <span class="en">ChatGPT</span> يعمله إنفوجرافيك.. أو <span class="en">Gemini</span> يحطه في ملف <span class="en">PDF</span>. (معلومات أقل = كلام أوضح في الصورة)</div>
+        <div class="tools"><a class="tl" href="https://sonix.ai" target="_blank">🎙️ <span class="en">Sonix</span></a><a class="tl" href="https://chromewebstore.google.com/search/YouTube%20Summary%20with%20ChatGPT%20%26%20Claude" target="_blank">🧩 <span class="en">YouTube Summary</span></a><a class="tl" href="https://aistudio.google.com" target="_blank">✨ <span class="en">AI Studio</span></a><a class="tl" href="https://chatgpt.com" target="_blank">🤖 <span class="en">ChatGPT</span></a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- toolbox -->
+<section id="toolbox" class="wrap">
+  <div class="sh reveal"><span class="tag">🧰 صندوق الأدوات</span><h2>كل أدوات المحاضرة في مكان واحد</h2><p>اختار الفئة.. واضغط على الأداة تفتحها</p></div>
+  <div class="filters reveal">
+    <button class="on" data-f="all">الكل</button>
+    <button data-f="tts">نص لصوت</button>
+    <button data-f="edit">تنقية وتقطيع</button>
+    <button data-f="sfx">مؤثرات وموسيقى</button>
+    <button data-f="clone">استنساخ</button>
+    <button data-f="stt">صوت لنص</button>
+  </div>
+  <div class="toolgrid reveal" id="tg"></div>
+</section>
+
+<!-- workflow -->
+<section id="flow" class="wrap reveal">
+  <div class="sh"><span class="tag">🏭 خط الإنتاج</span><h2>من الفكرة لفيديو احترافي</h2><p>إزاي الأدوات دي بتشتغل مع بعض</p></div>
+  <div class="flow">
+    <svg viewBox="0 0 1100 300" xmlns="http://www.w3.org/2000/svg" font-family="Cairo, sans-serif">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7b2ff7"/><stop offset="1" stop-color="#a259ff"/></linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c6f432"/></marker>
+      </defs>
+      <g text-anchor="middle">
+        <!-- row of nodes right to left -->
+        <g><rect x="930" y="40" width="150" height="90" rx="20" fill="url(#g1)"/><text x="1005" y="80" font-size="30">💡</text><text x="1005" y="115" fill="#fff" font-size="17" font-weight="800">الفكرة</text></g>
+        <g><rect x="750" y="40" width="150" height="90" rx="20" fill="url(#g1)"/><text x="825" y="80" font-size="30">✍️</text><text x="825" y="115" fill="#fff" font-size="17" font-weight="800">السكريبت</text></g>
+        <g><rect x="570" y="40" width="150" height="90" rx="20" fill="url(#g1)"/><text x="645" y="80" font-size="30">🗣️</text><text x="645" y="115" fill="#fff" font-size="17" font-weight="800">الصوت</text></g>
+        <g><rect x="390" y="40" width="150" height="90" rx="20" fill="url(#g1)"/><text x="465" y="80" font-size="30">✂️</text><text x="465" y="115" fill="#fff" font-size="17" font-weight="800">تقطيع وتنقية</text></g>
+        <g><rect x="210" y="40" width="150" height="90" rx="20" fill="url(#g1)"/><text x="285" y="80" font-size="30">🔊</text><text x="285" y="115" fill="#fff" font-size="17" font-weight="800">مؤثرات وموسيقى</text></g>
+        <g><rect x="30" y="40" width="150" height="90" rx="20" fill="#c6f432"/><text x="105" y="80" font-size="30">🎬</text><text x="105" y="115" fill="#1a0d33" font-size="17" font-weight="900">فيديو احترافي</text></g>
+        <g stroke="#c6f432" stroke-width="3" fill="none" marker-end="url(#ar)">
+          <path d="M925 85 H905"/><path d="M745 85 H725"/><path d="M565 85 H545"/><path d="M385 85 H365"/><path d="M205 85 H185"/>
+        </g>
+        <!-- tools under each -->
+        <g font-size="13" fill="#b9a9db" font-family="Poppins, sans-serif">
+          <text x="1005" y="165">Trends</text><text x="1005" y="185">Competitors</text>
+          <text x="825" y="165">Gemini</text><text x="825" y="185">Prompting</text>
+          <text x="645" y="165">AI Studio • Instinct</text><text x="645" y="185">MiniMax • Fish Audio</text><text x="645" y="205">Your voice</text>
+          <text x="465" y="165">Auphonic</text><text x="465" y="185">mp3cut • Video Cutter</text><text x="465" y="205">SaveFrom</text>
+          <text x="285" y="165">Pixabay SFX</text><text x="285" y="185">Gemini Music</text>
+          <text x="105" y="165">Montage</text>
+        </g>
+        <!-- loop back: transcription -->
+        <path d="M105 215 C105 285, 1005 285, 1005 200" stroke="#3fe0ff" stroke-width="2.5" stroke-dasharray="7 7" fill="none" marker-end="url(#ar)"/>
+        <rect x="430" y="248" width="240" height="40" rx="20" fill="#1f1140" stroke="#3fe0ff"/>
+        <text x="550" y="274" fill="#3fe0ff" font-size="15" font-weight="800">📝 ومن الصوت لنص تاني: Sonix • Gemini</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- tips -->
+<section class="wrap reveal">
+  <div class="sh"><span class="tag">💡 خلاصة الخلاصة</span><h2>نصايح متنساهاش</h2></div>
+  <div class="tips">
+    <div class="tip"><div class="ic">🎯</div><h4>اللهجة من السكريبت</h4><p>اكتب الكلام باللهجة اللي عايزها من الأول.. الأداة بتنطق صح لما النص يكون مكتوب صح.</p></div>
+    <div class="tip"><div class="ic">🔁</div><h4>جرّب وأعِد</h4><p>أول نتيجة مش دايماً الأحسن.. غيّر الصوت والستايل وجرّب تاني لحد ما توصل.</p></div>
+    <div class="tip"><div class="ic">🎤</div><h4>صوتك أقوى</h4><p>بدل ما تستنسخ صوتك.. سجّله بأي مايك ونقّيه بـ<span class="en">Auphonic</span>.. هتتحكم في مشاعرك ونبرتك.</p></div>
+    <div class="tip"><div class="ic">⚖️</div><h4>حقوق الملكية</h4><p>استخدم مصادر من غير حقوق، وأي صوت مستنسخ لشخص مشهور يبقى بشكل كرييتف وواضح.</p></div>
+    <div class="tip"><div class="ic">🔗</div><h4>اربط الأدوات</h4><p>القوة الحقيقية في التكامل: أداة تكتب، وأداة تنطق، وأداة تنقّي، وأداة تلخّص.</p></div>
+    <div class="tip"><div class="ic">🧪</div><h4>التجربة بتثبّت المعلومة</h4><p>الممارسة هي اللي بتخليك تحترف أدوات الذكاء الاصطناعي.. فابدأ بالتاسك حالاً.</p></div>
+  </div>
+</section>
+
+<!-- task -->
+<section id="task" class="wrap reveal">
+  <div class="task">
+    <span class="chip" style="background:rgba(15,7,32,.4)">📌 مطلوب منك</span>
+    <h2 style="margin-top:10px">تاسك المحاضرة</h2>
+    <p class="lead">طبّق اللي اتعلمته.. وشاركنا النتيجة على الجروب 💜</p>
+    <div class="tasks">
+      <div class="tk">
+        <div class="num">1</div>
+        <h3>اعمل مقطع صوتي بالذكاء الاصطناعي في موضوع بتحبه</h3>
+        <ul>
+          <li>اكتب السكريبت بـ<span class="en">Gemini</span> باللهجة اللي تحبها</li>
+          <li>حوّله لصوت بـ<span class="en">Google AI Studio</span> أو أي أداة من المحاضرة</li>
+          <li>جرّب الستايل والنبرة لحد ما تطلع أحسن نتيجة</li>
+        </ul>
+        <label class="check"><input type="checkbox" data-k="t1"> خلصت التاسك ده ✅</label>
+      </div>
+      <div class="tk">
+        <div class="num">2</div>
+        <h3>اطلب من وكيل ذكي (زي <span class="en">Instinct</span>) يجيبلك الصوت لحد الشات</h3>
+        <p>اختار واحدة من الاتنين:</p>
+        <ul>
+          <li>يقطعلك <b>مقطع معيّن</b> من أي تسجيل صوتي على النت</li>
+          <li>أو يجيبلك <b>أي مؤثر صوتي</b> من أي مكان ويحطهولك في الشات</li>
+        </ul>
+        <label class="check"><input type="checkbox" data-k="t2"> خلصت التاسك ده ✅</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <img src="data:image/webp;base64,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" alt="Ai Smart Man"><br>
+  <b>محاضرة أدوات الصوت – <span class="en">Sound Tools</span></b><br>
+  إعداد وتقديم: <b>د. أيمن القاضي</b> • <span class="en">Ai Smart Academy</span>
+</footer>
+
+<a href="#home" id="top" aria-label="للأعلى">↑</a>
+
+<script>
+const TOOLS=[
+ {n:"Gemini",i:"✨",c:"tts",d:"كتابة السكريبتات والمحتوى باللهجة اللي تحبها، وشرح الفيديوهات، وإنشاء الموسيقى.",b:["free"],u:"https://gemini.google.com"},
+ {n:"Google AI Studio",i:"🎙️",c:"tts",d:"تحويل النص لصوت واقعي جداً، حوار بين شخصين، صعيدي وصوت طفل.. وشرح الفيديوهات المحمية.",b:["free"],u:"https://aistudio.google.com"},
+ {n:"Instinct",i:"🤖",c:"tts",d:"وكيل ذكي تدّيله أوردر يعمل الصوت ويرجعلك بيه.. شاطر في الخليجي والسوداني.",b:["cat"],u:""},
+ {n:"لهجاتي",i:"🗣️",c:"tts",d:"مكتبة أصوات ولهجات عربية قوية.. ممتاز في أصوات الأطفال.",b:["paid"],u:""},
+ {n:"Auphonic",i:"🎧",c:"edit",d:"تنقية أي تسجيل لصوت استوديو. ساعتين مجاناً كل شهر.",b:["part"],u:"https://auphonic.com"},
+ {n:"mp3cut.net",i:"✂️",c:"edit",d:"قص الملفات الصوتية وشيل الفراغات والعلامة المائية.",b:["free"],u:"https://mp3cut.net"},
+ {n:"Online Video Cutter",i:"🎞️",c:"edit",d:"خد أي جزء من فيديو طويل بسهولة من المتصفح.",b:["free"],u:"https://online-video-cutter.com"},
+ {n:"SaveFrom.net",i:"⬇️",c:"edit",d:"تحميل فيديوهات يوتيوب وفيسبوك وإنستجرام وتيك توك (حيلة ss).",b:["free"],u:"https://savefrom.net"},
+ {n:"Pixabay",i:"🔊",c:"sfx",d:"مؤثرات صوتية وموسيقى وصور مجانية ومن غير حقوق ملكية.",b:["free"],u:"https://pixabay.com/sound-effects/"},
+ {n:"Gemini Music",i:"🎼",c:"sfx",d:"موسيقى أو كورال بشري بالمدة والنوع اللي تحبه.. من غير حقوق.",b:["free"],u:"https://gemini.google.com"},
+ {n:"MiniMax Audio",i:"🎛️",c:"clone",d:"الترشيح الأول لاستنساخ الأصوات.. 3 أصوات في المجاني.",b:["part"],u:"https://www.minimax.io/audio"},
+ {n:"Fish Audio",i:"🐟",c:"clone",d:"مكتبة أصوات جاهزة ومستنسخة تستخدمها على طول.",b:["part"],u:"https://fish.audio"},
+ {n:"ElevenLabs",i:"💎",c:"clone",d:"لو عايز تستنسخ صوتك بشكل احترافي.. بس مدفوعة.",b:["paid"],u:"https://elevenlabs.io"},
+ {n:"Sonix.ai",i:"📝",c:"stt",d:"تفريغ الصوت لكلام مكتوب بالعربي. نص ساعة مجاناً لكل حساب.",b:["part"],u:"https://sonix.ai"},
+ {n:"YouTube Summary",i:"🧩",c:"stt",d:"إضافة كروم تطلّع نص فيديو اليوتيوب وتلخّصه (للفيديوهات غير المحمية).",b:["free"],u:"https://chromewebstore.google.com/search/YouTube%20Summary%20with%20ChatGPT%20%26%20Claude"},
+ {n:"ChatGPT",i:"🖼️",c:"stt",d:"حوّل الشرح المكتوب لإنفوجرافيك أو صورة منظمة.",b:["part"],u:"https://chatgpt.com"}
+];
+const CAT={tts:"نص لصوت",edit:"تنقية وتقطيع",sfx:"مؤثرات وموسيقى",clone:"استنساخ",stt:"صوت لنص"};
+const BL={free:["free","مجاني"],paid:["paid","مدفوع"],part:["part","فيه مجاني"],cat:["cat","وكيل ذكي"]};
+const tg=document.getElementById('tg');
+tg.innerHTML=TOOLS.map(t=>`<div class="tool" data-c="${t.c}">
+ <div class="top"><div class="ico">${t.i}</div><h4>${t.n}</h4></div>
+ <div class="badges"><span class="bd cat">${CAT[t.c]}</span>${t.b.map(b=>`<span class="bd ${BL[b][0]}">${BL[b][1]}</span>`).join('')}</div>
+ <p>${t.d}</p>${t.u?`<a class="go" href="${t.u}" target="_blank" rel="noopener">افتح الأداة ←</a>`:''}</div>`).join('');
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;document.querySelectorAll('.tool').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.c!==f));
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const upBtn=document.getElementById('top');addEventListener('scroll',()=>upBtn.classList.toggle('show',scrollY>600));
+document.querySelectorAll('.check input').forEach(c=>{
+  try{c.checked=localStorage.getItem('st_'+c.dataset.k)==='1'}catch(e){}
+  c.onchange=()=>{try{localStorage.setItem('st_'+c.dataset.k,c.checked?'1':'0')}catch(e){}};
+});
+</script>
+</body>
+</html>
